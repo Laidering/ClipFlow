@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TubeFetch Downloader</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#020617;
+      overflow:hidden;
+      position:relative;
+    }
+
+    /* Animated Background */
+
+    .bg{
+      position:absolute;
+      width:100%;
+      height:100%;
+      overflow:hidden;
+      z-index:-1;
+    }
+
+    .blob{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(80px);
+      animation:move 12s infinite alternate;
+    }
+
+    .blob1{
+      width:300px;
+      height:300px;
+      background:#ff0000;
+      top:-100px;
+      left:-100px;
+    }
+
+    .blob2{
+      width:250px;
+      height:250px;
+      background:#2563eb;
+      bottom:-100px;
+      right:-80px;
+      animation-duration:15s;
+    }
+
+    @keyframes move{
+      from{
+        transform:translateY(0px) translateX(0px);
+      }
+      to{
+        transform:translateY(40px) translateX(40px);
+      }
+    }
+
+    /* Card */
+
+    .card{
+      width:420px;
+      padding:35px;
+      border-radius:28px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.1);
+      backdrop-filter:blur(18px);
+      box-shadow:0 10px 40px rgba(0,0,0,0.4);
+      animation:fadeUp 1s ease;
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0px);
+      }
+    }
+
+    .logo{
+      width:80px;
+      height:80px;
+      margin:auto;
+      border-radius:20px;
+      background:linear-gradient(135deg,#ff0000,#ff4d4d);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:white;
+      font-size:36px;
+      font-weight:bold;
+      box-shadow:0 10px 30px rgba(255,0,0,0.4);
+      animation:pulse 2s infinite;
+    }
+
+    @keyframes pulse{
+      0%{
+        transform:scale(1);
+      }
+      50%{
+        transform:scale(1.05);
+      }
+      100%{
+        transform:scale(1);
+      }
+    }
+
+    h1{
+      text-align:center;
+      color:white;
+      margin-top:20px;
+      font-size:30px;
+    }
+
+    p{
+      text-align:center;
+      color:#cbd5e1;
+      margin-top:8px;
+      margin-bottom:28px;
+      font-size:14px;
+    }
+
+    .input-group{
+      margin-bottom:18px;
+    }
+
+    label{
+      display:block;
+      color:white;
+      margin-bottom:10px;
+      font-size:14px;
+    }
+
+    input,
+    select{
+      width:100%;
+      padding:16px;
+      border:none;
+      outline:none;
+      border-radius:16px;
+      background:rgba(255,255,255,0.08);
+      color:white;
+      font-size:15px;
+      transition:0.3s;
+    }
+
+    input::placeholder{
+      color:#94a3b8;
+    }
+
+    select option{
+      color:black;
+    }
+
+    input:focus,
+    select:focus{
+      box-shadow:0 0 15px rgba(255,0,0,0.3);
+      transform:translateY(-2px);
+    }
+
+    button{
+      width:100%;
+      padding:16px;
+      border:none;
+      border-radius:16px;
+      background:linear-gradient(135deg,#ff0000,#ff4d4d);
+      color:white;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+      margin-top:10px;
+    }
+
+    button:hover{
+      transform:translateY(-3px);
+      box-shadow:0 10px 20px rgba(255,0,0,0.35);
+    }
+
+    .qualities{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      margin-top:20px;
+      flex-wrap:wrap;
+    }
+
+    .tag{
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.08);
+      color:#e2e8f0;
+      font-size:13px;
+    }
+
+    .footer{
+      text-align:center;
+      color:#94a3b8;
+      font-size:12px;
+      margin-top:22px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Background -->
+  <div class="bg">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+  </div>
+
+  <!-- Main Card -->
+
+  <div class="card">
+
+    <div class="logo">▶</div>
+
+    <h1>TubeFetch</h1>
+
+    <p>Professional YouTube MP4 Downloader</p>
+
+    <div class="input-group">
+      <label>YouTube URL</label>
+
+      <input
+        type="text"
+        id="youtubeUrl"
+        placeholder="Paste YouTube video link..."
+      >
+    </div>
+
+    <div class="input-group">
+      <label>Select Quality</label>
+
+      <select id="quality">
+        <option value="360">360p</option>
+        <option value="480">480p</option>
+        <option value="720" selected>720p HD</option>
+        <option value="1080">1080p Full HD</option>
+      </select>
+    </div>
+
+    <button id="downloadBtn" onclick="downloadVideo()">
+      Download Video
+    </button>
+
+    <div class="qualities">
+      <div class="tag">MP4</div>
+      <div class="tag">360p</div>
+      <div class="tag">480p</div>
+      <div class="tag">720p</div>
+      <div class="tag">1080p</div>
+    </div>
+
+    <div class="footer">
+      Fast • Smooth • Direct Download
+    </div>
+
+  </div>
+
+  <script>
+
+    function downloadVideo(){
+
+      const url = document.getElementById("youtubeUrl").value.trim();
+      const quality = document.getElementById("quality").value;
+      const btn = document.getElementById("downloadBtn");
+
+      if(url === ""){
+        alert("Please paste YouTube URL");
+        return;
+      }
+
+      btn.innerHTML = "Generating...";
+      btn.disabled = true;
+
+      const apiUrl =
+      "https://youtube-video-downloader-tau-seven.vercel.app/download/video?url="
+      + encodeURIComponent(url)
+      + "&quality="
+      + quality
+      + "&key=hamza";
+
+      setTimeout(() => {
+
+        btn.innerHTML = "Download Video";
+        btn.disabled = false;
+
+        // Direct download redirect
+        window.location.href = apiUrl;
+
+      }, 1200);
+
+    }
+
+  </script>
+
+</body>
+</html>
